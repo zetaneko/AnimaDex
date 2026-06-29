@@ -122,8 +122,11 @@ function tileHTML(c){
 
   // Copyright browse tile: collage, name, character count, no overlay.
   if (mode === 'copyrights'){
+    const cpHref = '/?' + new URLSearchParams( { copyright: c.slug }).toString();
+
     return `<article class="tile tile-copyright" data-slug="${esc(c.slug)}"
               data-name="${esc(c.name)}">
+      <a href="${esc(cpHref)}" data-copyright="${esc(c.slug)}">
       <div class="thumb">
         <div class="ph" style="--h:${hueOf(c.name || c.slug)}">
           <span>${esc(initial)}</span></div>
@@ -136,6 +139,7 @@ function tileHTML(c){
         <div class="subtag">${c.count.toLocaleString()} character${
           c.count === 1 ? '' : 's'}</div>
       </div>
+      </a>
     </article>`;
   }
 
@@ -1114,6 +1118,8 @@ gallery.addEventListener('click', e => {
   }
 
   if (state.mode === 'copyrights'){
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();          // plain click -> filter in-app, no reload
     switchMode('characters', { facet: 'copyright',
       value: tile.dataset.slug, label: tile.dataset.name });
     return;
