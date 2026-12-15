@@ -114,12 +114,12 @@ See `docs/pipeline.md` for plugging in your own image generator.
 ## Optional features
 
 Each ships disabled. Flip the matching `[features]` switch in
-`config.toml` and install the right requirements file:
+`config.toml` and install any extra dependencies listed below:
 
 | Feature | Extra deps | Notes |
 | ------- | ---------- | ----- |
 | Artist scoring | `pip install -r requirements-scoring.txt` | Downloads the artwork-scorer model on first use (~350 MB). |
-| Image generation | `pip install -r requirements-generation.txt` | Needs a running ComfyUI server + your own workflow JSON. |
+| Image generation | None | Needs a running ComfyUI server + your own workflow JSON. |
 | CivitAI LoRA sync | (none) | API key in `[civitai].api_key` raises the rate limit. |
 
 ## Architecture

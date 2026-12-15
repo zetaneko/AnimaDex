@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 scoring = ["torch", "torchvision", "transformers"]
-generation = ["requests>=2.31"]
+generation = []
 
 [project.scripts]
 animadex = "animadex.__main__:main"

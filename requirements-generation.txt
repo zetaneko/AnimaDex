@@ -1,4 +1,2 @@
-# Optional: image generation via a local ComfyUI instance.
-# Install with: pip install -r requirements-generation.txt
-# Then set [generation].workflow_file in config.toml.
-requests>=2.31
+# ComfyUI image generation uses the Python standard library.
+# This file is kept for compatibility with existing install commands.
